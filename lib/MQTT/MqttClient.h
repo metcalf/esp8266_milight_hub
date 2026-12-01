@@ -2,6 +2,9 @@
 #include <Settings.h>
 #include <PubSubClient.h>
 #include <WiFiClient.h>
+#ifdef MQTT_TLS
+#include <WiFiClientSecure.h>
+#endif
 #include <MiLightRadioConfig.h>
 #include <ESPId.h>
 #include <map>
@@ -65,7 +68,11 @@ public:
   String bindTopicString(const String& topicPattern, const BulbId& bulbId);
 
 private:
+#ifdef MQTT_TLS
+  WiFiClientSecure tcpClient;
+#else
   WiFiClient tcpClient;
+#endif
   PubSubClient mqttClient;
   MiLightClient*& milightClient;
   Settings& settings;

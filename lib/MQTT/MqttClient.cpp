@@ -7,6 +7,9 @@
 #include <WiFiClient.h>
 #include <MiLightRadioConfig.h>
 #include <AboutHelper.h>
+#ifdef MQTT_TLS
+#include <MqttCaCert.h>
+#endif
 
 
 static const char* STATUS_CONNECTED = "connected";
@@ -23,6 +26,10 @@ MqttClient::MqttClient(Settings& settings, MiLightClient*& milightClient)
   String strDomain = settings.mqttServer();
   this->domain = new char[strDomain.length() + 1];
   strcpy(this->domain, strDomain.c_str());
+
+#ifdef MQTT_TLS
+  tcpClient.setCACert(MQTT_CA_CERT);
+#endif
 }
 
 MqttClient::~MqttClient() {

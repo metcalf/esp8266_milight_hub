@@ -39,6 +39,11 @@
 #include <memory>
 #include "ProjectFS.h"
 
+#if defined(ESP32) && defined(MQTT_TLS)
+// The TLS handshake runs on the loop task and nearly exhausts the default 8KB stack.
+SET_LOOP_TASK_STACK_SIZE(16 * 1024);
+#endif
+
 WiFiManager* wifiManager;
 // because of callbacks, these need to be in the higher scope :(
 WiFiManagerParameter* wifiStaticIP = NULL;
